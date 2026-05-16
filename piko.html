@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<!-- saved from url=(0040)file:///C:/Users/MSI/Downloads/menu.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>piko</title>
+    <link href="./piko_files/css2" rel="stylesheet">
+    <style>
+      :root {
+        --cream: #fdf6ec;
+        --warm-white: #fffdf9;
+        --gold: #d4a843;
+        --gold-light: #f0c96a;
+        --espresso: #1a0e05;
+        --mocha: #8c0010;
+        --sienna: #8b3a1a;
+        --sage: #4a7c59;
+        --sky: #2a7fa8;
+        --coral: #e05a3a;
+        --lilac: #7b5ea7;
+        --teal: #1b8a7c;
+        --blush: #d45c7a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--espresso);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── BACKGROUND TEXTURE ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+            ellipse at 20% 20%,
+            rgba(126, 39, 37, 0.446) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 80%,
+            rgba(120, 28, 28, 0.496) 0%,
+            transparent 60%
+          ),
+          url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ── HERO HEADER ── */
+      header {
+        position: relative;
+        text-align: center;
+        padding: 4rem 2rem 3rem;
+        z-index: 1;
+        overflow: hidden;
+      }
+
+      .header-deco {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          rgba(207, 7, 7, 0.914) 0%,
+          transparent 100%
+        );
+        pointer-events: none;
+      }
+
+      .logo-ring {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 2px solid rgba(212, 168, 67, 0.4);
+        margin-bottom: 1.2rem;
+        position: relative;
+        animation: spin-slow 20s linear infinite;
+      }
+      .logo-ring::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        border: 1px solid rgba(212, 168, 67, 0.2);
+      }
+      .logo-ring svg {
+        width: 32px;
+        height: 32px;
+        fill: var(--gold);
+      }
+
+      @keyframes spin-slow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 8vw, 5.5rem);
+        font-weight: 900;
+        color: var(--cream);
+        letter-spacing: -0.02em;
+        line-height: 1;
+        animation: fadeDown 0.8s ease both;
+      }
+      h1 span {
+        color: var(--gold);
+        font-style: italic;
+      }
+
+      .tagline {
+        margin-top: 0.8rem;
+        font-size: 0.85rem;
+        font-weight: 300;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: rgba(253, 246, 236, 0.4);
+        animation: fadeDown 0.9s 0.1s ease both;
+      }
+
+      .header-line {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1.8rem;
+        animation: fadeDown 1s 0.2s ease both;
+      }
+      .header-line span {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+      }
+      .header-line span:last-child {
+        transform: scaleX(-1);
+      }
+      .header-line em {
+        font-size: 0.7rem;
+        letter-spacing: 0.2em;
+        color: var(--gold);
+        font-style: normal;
+        text-transform: uppercase;
+      }
+
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── NAV TABS ── */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(26, 14, 5, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(212, 168, 67, 0.15);
+        padding: 0.6rem 1rem;
+        display: flex;
+        justify-content: center;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+        animation: slideUp 0.6s 0.3s ease both;
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .tab-btn {
+        padding: 0.45rem 1.1rem;
+        border: 1px solid rgba(212, 168, 67, 0.2);
+        border-radius: 100px;
+        background: transparent;
+        color: rgba(253, 246, 236, 0.55);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.25s;
+        white-space: nowrap;
+      }
+      .tab-btn:hover {
+        color: var(--gold);
+        border-color: rgba(212, 168, 67, 0.5);
+      }
+      .tab-btn.active {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--espresso);
+        font-weight: 700;
+        box-shadow: 0 0 20px rgba(212, 168, 67, 0.3);
+      }
+
+      /* ── MAIN CONTENT ── */
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem 5rem;
+      }
+
+      /* ── SECTION ── */
+      .menu-section {
+        display: none;
+        animation: sectionIn 0.4s ease;
+      }
+      .menu-section.active {
+        display: block;
+      }
+
+      @keyframes sectionIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2rem, 6vw, 3.5rem);
+        color: var(--cream);
+        letter-spacing: 0.06em;
+        margin-bottom: 0.3rem;
+      }
+      .section-title span {
+        color: var(--gold);
+      }
+      .section-sub {
+        font-size: 0.75rem;
+        font-weight: 300;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: rgba(253, 246, 236, 0.35);
+        margin-bottom: 2rem;
+      }
+
+      /* ── CATEGORY BLOCKS ── */
+      .cat-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 1rem;
+        margin-top: 1.8rem;
+      }
+      .cat-label::before,
+      .cat-label::after {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 1px; 
+        background: var(--gold);
+        opacity: 0.5;
+      }
+
+      /* ── GRID ── */
+      .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+      }
+
+      /* ── ITEM CARD ── */
+      .item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.95rem 1.2rem;
+        background: rgba(255, 255, 255, 0.018);
+        transition: background 0.2s;
+        cursor: default;
+        position: relative;
+        overflow: hidden;
+      }
+      .item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 67, 0.07) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .item:hover {
+        background: rgba(212, 168, 67, 0.06);
+      }
+      .item:hover::after {
+        opacity: 1;
+      }
+
+      .item-name {
+        font-size: 0.88rem;
+        font-weight: 400;
+        color: var(--cream);
+        line-height: 1.3;
+        flex: 1;
+      }
+      .item-note {
+        font-size: 0.7rem;
+        color: rgba(253, 246, 236, 0.4);
+        font-weight: 300;
+        margin-top: 0.15rem;
+        font-style: italic;
+      }
+
+      .price-badge {
+        flex-shrink: 0;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1rem;
+        letter-spacing: 0.05em;
+        padding: 0.22rem 0.65rem;
+        border-radius: 100px;
+        color: var(--espresso);
+        font-weight: 900;
+        min-width: 36px;
+        text-align: center;
+      }
+
+      /* accent colours per category */
+      .acc-gold .price-badge {
+        background: var(--gold);
+      }
+      .acc-sky .price-badge {
+        background: var(--sky);
+        color: #fff;
+      }
+      .acc-coral .price-badge {
+        background: var(--coral);
+        color: #fff;
+      }
+      .acc-sage .price-badge {
+        background: var(--sage);
+        color: #fff;
+      }
+      .acc-lilac .price-badge {
+        background: var(--lilac);
+        color: #fff;
+      }
+      .acc-teal .price-badge {
+        background: var(--teal);
+        color: #fff;
+      }
+      .acc-blush .price-badge {
+        background: var(--blush);
+        color: #fff;
+      }
+      .acc-sienna .price-badge {
+        background: var(--sienna);
+        color: #fff;
+      }
+
+      /* ── TWO COLUMNS SIDE BY SIDE ── */
+      .dual-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+      @media (max-width: 680px) {
+        .dual-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ── SPECIAL CARD (ice cream scoop) ── */
+      .special-card {
+        background: linear-gradient(
+          135deg,
+          rgba(212, 168, 67, 0.12),
+          rgba(212, 168, 67, 0.03)
+        );
+        border: 1px solid rgba(212, 168, 67, 0.25);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .special-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.4rem;
+        color: var(--gold);
+        font-style: italic;
+        margin-bottom: 0.6rem;
+      }
+      .scoop-row {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.5rem;
+      }
+      .scoop-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--cream);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+      }
+      .scoop-item strong {
+        font-family: "Bebas Neue";
+        font-size: 1rem;
+        color: var(--gold);
+      }
+      .flavor-list {
+        font-size: 0.75rem;
+        color: rgba(253, 246, 236, 0.45);
+        line-height: 1.8;
+      }
+
+      /* ── SEARCH ── */
+      .search-wrap {
+        position: relative;
+        margin-bottom: 2rem;
+        max-width: 380px;
+      }
+      .search-wrap input {
+        width: 100%;
+        padding: 0.7rem 1rem 0.7rem 2.8rem;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(212, 168, 67, 0.2);
+        border-radius: 100px;
+        color: var(--cream);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        outline: none;
+        transition: border-color 0.25s, box-shadow 0.25s;
+      }
+      .search-wrap input::placeholder {
+        color: rgba(253, 246, 236, 0.3);
+      }
+      .search-wrap input:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.1);
+      }
+      .search-wrap svg {
+        position: absolute;
+        left: 0.85rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        stroke: rgba(212, 168, 67, 0.5);
+        fill: none;
+        stroke-width: 2;
+      }
+      #search-results {
+        display: none;
+        padding-top: 0.5rem;
+      }
+      #search-results.active {
+        display: block;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 2rem 1rem 3rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(253, 246, 236, 0.2);
+      }
+      footer strong {
+        color: rgba(212, 168, 67, 0.5);
+      }
+
+      /* scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--espresso);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(212, 168, 67, 0.3);
+        border-radius: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-deco"></div>
+      <div class="logo-ring">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 8h20v10a2 2 0 01-2 2H4a2 2 0 01-2-2V8zm4-4h12v4H6V4z"></path>
+        </svg>
+      </div>
+      <h1><span>Piko</span></h1>
+      <p class="tagline">&nbsp;&nbsp; nabeul ville</p>
+      <div class="header-line">
+        <span></span>
+        <em>Full Menu</em>
+        <span></span>
+      </div>
+    </header>
+
+    <nav id="main-nav">
+      <button class="tab-btn" data-section="hot">☕ Hot Drinks</button>
+      <button class="tab-btn active" data-section="cold">🧊 Cold &amp; Mojitos</button>
+      <button class="tab-btn" data-section="desserts">🍫 Desserts</button>
+      <button class="tab-btn" data-section="smoothies">
+        🍹 Smoothie &amp; Juice
+      </button>
+      <button class="tab-btn" data-section="fraps">
+        🥤 Fraps &amp; Shakes
+      </button>
+      <button class="tab-btn" data-section="icecream">🍦 Ice Cream</button>
+      <button class="tab-btn" data-section="croissants">🥐 Croissants</button>
+      <button class="tab-btn" data-section="search">🔍 Search</button>
+    </nav>
+
+    <main>
+      <!-- ═══ HOT DRINKS ═══ -->
+      <section class="menu-section" id="hot">
+        <p class="section-title">Hot <span>Coffee</span> &amp; Chocolate</p>
+        <p class="section-sub">Freshly brewed — crafted with care</p>
+
+        <div class="dual-grid">
+          <div>
+            <div class="cat-label">Coffee</div>
+            <div class="items-grid acc-gold">
+              <div class="item">
+                <div class="item-name">Express</div>
+                <div class="price-badge">2.8</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Cappucin</div>
+                <div class="price-badge">2.8</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Direct</div>
+                <div class="price-badge">2.7</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Cappuccino</div>
+                <div class="price-badge">4.8</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Chocolat au lait</div>
+                <div class="price-badge">4.8</div>
+              </div>
+              <div class="item">
+                <div class="item-name">French Vanille Latte</div>
+                <div class="price-badge">8.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Spanish Pistachio Latte</div>
+                <div class="price-badge">7.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Nescafé</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Double Express</div>
+                <div class="price-badge">3.8</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cat-label">Hot Chocolate</div>
+            <div class="items-grid acc-sienna">
+              <div class="item">
+                <div class="item-name">Classic</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Nutella</div>
+                <div class="price-badge">10</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Speculoos</div>
+                <div class="price-badge">9.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ COLD DRINKS ═══ -->
+      <section class="menu-section active" id="cold">
+        <p class="section-title">Cold Coffee <span>&amp; Mojitos</span></p>
+        <p class="section-sub">Chilled, refreshing, and full of flavour</p>
+
+        <div class="dual-grid">
+          <div>
+            <div class="cat-label">Iced Coffee</div>
+            <div class="items-grid acc-sky">
+              <div class="item">
+                <div class="item-name">Spanish Caramel</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Crème Brûlée</div>
+                <div class="price-badge">4.7</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Noisette</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Pistachio Latte</div>
+                <div class="price-badge">4.2</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Biscoff Latte</div>
+                <div class="price-badge">—</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Ice Matcha Latte</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Pistache Noisette Crunchy</div>
+                <div class="price-badge">—</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cat-label">Mojito</div>
+            <div class="items-grid acc-sage">
+              <div class="item">
+                <div class="item-name">Mojito Virgin</div>
+                <div class="price-badge">8.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Mojito Blue</div>
+                <div class="price-badge">7.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Mojito Red</div>
+                <div class="price-badge">7.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Mojito Pink Lemonade</div>
+                <div class="price-badge">7.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Mojito Galaxy</div>
+                <div class="price-badge">7.0</div>
+              </div>
+              <div class="item">
+                <div>
+                  <div class="item-name">Affogato Vanilla</div>
+                  <div class="item-note">Coffee with ice cream</div>
+                </div>
+                <div class="price-badge">8.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ DESSERTS ═══ -->
+      <section class="menu-section" id="desserts">
+        <p class="section-title">Desserts <span>&amp; Fondants</span></p>
+        <p class="section-sub">Warm, indulgent, soul-satisfying</p>
+
+        <div class="dual-grid">
+          <div>
+            <div class="cat-label">Cookies</div>
+            <div class="items-grid acc-coral">
+              <div class="item">
+                <div>
+                  <div class="item-name">Chocolat</div>
+                  <div class="item-note">With a scoop of ice cream</div>
+                </div>
+                <div class="price-badge">10</div>
+              </div>
+              <div class="item">
+                <div>
+                  <div class="item-name">Chocolat Blanc</div>
+                  <div class="item-note">With a scoop of ice cream</div>
+                </div>
+                <div class="price-badge">10</div>
+              </div>
+              <div class="item">
+                <div>
+                  <div class="item-name">Nutella Served</div>
+                  <div class="item-note">With sauce</div>
+                </div>
+                <div class="price-badge">12</div>
+              </div>
+              <div class="item">
+                <div>
+                  <div class="item-name">Flavors</div>
+                  <div class="item-note">
+                    Kinder · Kunafa · Snickers · Framboise · Speculoos · Fraise
+                    · Pistachio · Oreo · Noisette · Brownie
+                  </div>
+                </div>
+                <div class="price-badge">2.5</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cat-label">Fondant</div>
+            <div class="items-grid acc-lilac">
+              <div class="item">
+                <div class="item-name">Chocolat</div>
+                <div class="price-badge">8.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Pistache</div>
+                <div class="price-badge">8.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Speculoos</div>
+                <div class="price-badge">8.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SMOOTHIES ═══ -->
+      <section class="menu-section" id="smoothies">
+        <p class="section-title">Smoothie <span>· Juice · Tea</span></p>
+        <p class="section-sub">Natural, vibrant, full of life</p>
+
+        <div class="dual-grid">
+          <div>
+            <div class="cat-label">Smoothie</div>
+            <div class="items-grid acc-teal">
+              <div class="item">
+                <div class="item-name">Ananas</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Blueberry</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Mango Passion Fruit</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Pina Colada</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Tropical</div>
+                <div class="price-badge">10</div>
+              </div>
+            </div>
+
+            <div class="cat-label">Juice</div>
+            <div class="items-grid acc-sage">
+              <div class="item">
+                <div class="item-name">Citronnade</div>
+                <div class="price-badge">4.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Fraise</div>
+                <div class="price-badge">6.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Banane</div>
+                <div class="price-badge">6.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Orange</div>
+                <div class="price-badge">4.0</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cat-label">Tea</div>
+            <div class="items-grid acc-gold">
+              <div class="item">
+                <div class="item-name">Tea Baklawa</div>
+                <div class="price-badge">6</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Tea Infusion</div>
+                <div class="price-badge">4.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Ice Tea</div>
+                <div class="price-badge">6</div>
+              </div>
+            </div>
+
+            <div class="cat-label">Soft Drink</div>
+            <div class="items-grid acc-coral">
+              <div class="item">
+                <div class="item-name">Soda</div>
+                <div class="price-badge">3.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Eau 0.5l</div>
+                <div class="price-badge">1.2</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Eau 1l</div>
+                <div class="price-badge">2.5</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ FRAPS & MILKSHAKES ═══ -->
+      <section class="menu-section" id="fraps">
+        <p class="section-title">Frappuccinos <span>&amp; Milkshakes</span></p>
+        <p class="section-sub">Blended to perfection, every time</p>
+
+        <div class="dual-grid">
+          <div>
+            <div class="cat-label">Frappuccino</div>
+            <div class="items-grid acc-sky">
+              <div class="item">
+                <div class="item-name">Nutella</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Café</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Caramel Crunch</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Vanille Crunch</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Strawberry</div>
+                <div class="price-badge">4.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Praliné Pistache</div>
+                <div class="price-badge">4.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Praliné Noisette</div>
+                <div class="price-badge">4.5</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cat-label">Milkshakes</div>
+            <div class="items-grid acc-blush">
+              <div class="item">
+                <div class="item-name">Pistachio Framboise</div>
+                <div class="price-badge">9.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Chocolat Blanc</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Chocolat Noir Caramel</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Lotus Chocolat Lemon</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Chocolate Nutella</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Snickers Caramel</div>
+                <div class="price-badge">9.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Oero Cerise</div>
+                <div class="price-badge">9.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Tiramisu Caramel</div>
+                <div class="price-badge">9.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Kinder Noisette</div>
+                <div class="price-badge">9.5</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ ICE CREAM ═══ -->
+      <section class="menu-section" id="icecream">
+        <p class="section-title">Ice <span>Cream</span></p>
+        <p class="section-sub">Handcrafted scoops of happiness</p>
+
+        <div class="special-card">
+          <div>
+            <h3>🍦 Scoops</h3>
+            <div class="scoop-row">
+              <div class="scoop-item">
+                <strong>1</strong> Scoop — <strong>5</strong> TND
+              </div>
+              <div class="scoop-item">
+                <strong>2</strong> Scoops — <strong>8</strong> TND
+              </div>
+              <div class="scoop-item">
+                <strong>3</strong> Scoops — <strong>10</strong> TND
+              </div>
+              <div class="scoop-item">Topping — <strong>2</strong> TND</div>
+            </div>
+          </div>
+          <div>
+            <p class="flavor-list">
+              <strong style="
+                  color: var(--gold-light);
+                  font-size: 0.72rem;
+                  letter-spacing: 0.15em;
+                  text-transform: uppercase;
+                ">Flavors (35+)</strong><br>
+              Vanille Chocolat · Vanille Framboise · Tunisien · Chocolat Banane
+              ·<br>
+              Pistache Chocolat · Noisette Chocolat · Speculoos Caramel ·<br>
+              Chocolat Caramel · and many more…
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ CROISSANTS ═══ -->
+      <section class="menu-section" id="croissants">
+        <p class="section-title">Croissants <span>Sweet &amp; Savory</span></p>
+        <p class="section-sub">Buttery, flaky, freshly baked</p>
+
+        <div class="dual-grid">
+          <div>
+            <div class="cat-label">Sweet Croissants</div>
+            <div class="items-grid acc-gold">
+              <div class="item">
+                <div class="item-name">Dubai</div>
+                <div class="price-badge">8</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Vanille Chocolat</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Vanille Framboise</div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Tunisien</div>
+                <div class="price-badge">—</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Chocolat Banane</div>
+                <div class="price-badge">7.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Pistache Chocolat</div>
+                <div class="price-badge">7.5</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Noisette Chocolat</div>
+                <div class="price-badge">10</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Speculoos Caramel</div>
+                <div class="price-badge">9</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Chocolat Caramel</div>
+                <div class="price-badge">9</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="cat-label">Savory Croissants</div>
+            <div class="items-grid acc-sienna">
+              <div class="item">
+                <div class="item-name">Neptune</div>
+                <div class="price-badge">8.0</div>
+              </div>
+              <div class="item">
+                <div class="item-name">Pepperoni</div>
+                <div class="price-badge">8.0</div>
+              </div>
+              <div class="item">
+                <div>
+                  <div class="item-name">Poulet Pané</div>
+                  <div class="item-note">Breaded chicken</div>
+                </div>
+                <div class="price-badge">9.0</div>
+              </div>
+              <div class="item">
+                <div>
+                  <div class="item-name">Fromage Questions</div>
+                  <div class="item-note">Extra cheese</div>
+                </div>
+                <div class="price-badge">8.0</div>
+              </div>
+              <div class="item">
+                <div>
+                  <div class="item-name">Viande Hachée</div>
+                  <div class="item-note">Minced meat</div>
+                </div>
+                <div class="price-badge">9.0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ SEARCH ═══ -->
+      <section class="menu-section" id="search">
+        <p class="section-title">Search <span>Menu</span></p>
+        <p class="section-sub">Find anything, instantly</p>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="search-input" placeholder="e.g. Nutella, Mojito, Pistachio…">
+        </div>
+
+        <div id="search-results" class=""></div>
+        <p id="search-placeholder" style="color: rgba(253, 246, 236, 0.3); font-size: 0.9rem; margin-top: 1rem; display: block;">
+          Start typing to search across the entire menu.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>All prices in <strong>TND</strong> &nbsp;·&nbsp;</p>
+      <p style="margin-top: 0.4rem">piko&nbsp;·&nbsp; nabeul ville</p>
+    </footer>
+
+    <script>
+      // ── TAB NAVIGATION ──
+      const tabs = document.querySelectorAll(".tab-btn");
+      const sections = document.querySelectorAll(".menu-section");
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          sections.forEach((s) => s.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.section).classList.add("active");
+        });
+      });
+
+      // ── SEARCH ──
+      const ALL_ITEMS = [
+        // Hot Coffee
+        { name: "Express", price: "2.8", cat: "Coffee", section: "hot" },
+        { name: "Cappucin", price: "2.8", cat: "Coffee", section: "hot" },
+        { name: "Direct", price: "2.7", cat: "Coffee", section: "hot" },
+        { name: "Cappuccino", price: "4.8", cat: "Coffee", section: "hot" },
+        {
+          name: "Chocolat au lait",
+          price: "4.8",
+          cat: "Coffee",
+          section: "hot",
+        },
+        {
+          name: "French Vanille Latte",
+          price: "8.0",
+          cat: "Coffee",
+          section: "hot",
+        },
+        {
+          name: "Spanish Pistachio Latte",
+          price: "7.5",
+          cat: "Coffee",
+          section: "hot",
+        },
+        { name: "Nescafé", price: "4.5", cat: "Coffee", section: "hot" },
+        { name: "Double Express", price: "3.8", cat: "Coffee", section: "hot" },
+        {
+          name: "Classic Hot Chocolate",
+          price: "9.0",
+          cat: "Hot Chocolate",
+          section: "hot",
+        },
+        {
+          name: "Nutella Hot Chocolate",
+          price: "10",
+          cat: "Hot Chocolate",
+          section: "hot",
+        },
+        {
+          name: "Speculoos Hot Chocolate",
+          price: "9.0",
+          cat: "Hot Chocolate",
+          section: "hot",
+        },
+        // Cold
+        {
+          name: "Spanish Caramel Iced Coffee",
+          price: "4.5",
+          cat: "Iced Coffee",
+          section: "cold",
+        },
+        {
+          name: "Crème Brûlée Iced Coffee",
+          price: "4.7",
+          cat: "Iced Coffee",
+          section: "cold",
+        },
+        {
+          name: "Noisette Iced Coffee",
+          price: "4.5",
+          cat: "Iced Coffee",
+          section: "cold",
+        },
+        {
+          name: "Pistachio Latte Iced",
+          price: "4.2",
+          cat: "Iced Coffee",
+          section: "cold",
+        },
+        {
+          name: "Biscoff Latte",
+          price: "—",
+          cat: "Iced Coffee",
+          section: "cold",
+        },
+        {
+          name: "Ice Matcha Latte",
+          price: "4.5",
+          cat: "Iced Coffee",
+          section: "cold",
+        },
+        { name: "Mojito Virgin", price: "8.5", cat: "Mojito", section: "cold" },
+        { name: "Mojito Blue", price: "7.0", cat: "Mojito", section: "cold" },
+        { name: "Mojito Red", price: "7.0", cat: "Mojito", section: "cold" },
+        {
+          name: "Mojito Pink Lemonade",
+          price: "7.5",
+          cat: "Mojito",
+          section: "cold",
+        },
+        { name: "Mojito Galaxy", price: "7.0", cat: "Mojito", section: "cold" },
+        {
+          name: "Affogato Vanilla",
+          price: "8.0",
+          cat: "Mojito",
+          section: "cold",
+        },
+        // Desserts
+        {
+          name: "Cookie Chocolat",
+          price: "10",
+          cat: "Cookie",
+          section: "desserts",
+        },
+        {
+          name: "Cookie Chocolat Blanc",
+          price: "10",
+          cat: "Cookie",
+          section: "desserts",
+        },
+        {
+          name: "Nutella Cookie",
+          price: "12",
+          cat: "Cookie",
+          section: "desserts",
+        },
+        {
+          name: "Fondant Chocolat",
+          price: "8.0",
+          cat: "Fondant",
+          section: "desserts",
+        },
+        {
+          name: "Fondant Pistache",
+          price: "8.0",
+          cat: "Fondant",
+          section: "desserts",
+        },
+        {
+          name: "Fondant Speculoos",
+          price: "8.0",
+          cat: "Fondant",
+          section: "desserts",
+        },
+        // Smoothie
+        {
+          name: "Ananas Smoothie",
+          price: "9.0",
+          cat: "Smoothie",
+          section: "smoothies",
+        },
+        {
+          name: "Blueberry Smoothie",
+          price: "9.0",
+          cat: "Smoothie",
+          section: "smoothies",
+        },
+        {
+          name: "Mango Passion Fruit",
+          price: "9.0",
+          cat: "Smoothie",
+          section: "smoothies",
+        },
+        {
+          name: "Pina Colada",
+          price: "9.0",
+          cat: "Smoothie",
+          section: "smoothies",
+        },
+        {
+          name: "Tropical Smoothie",
+          price: "10",
+          cat: "Smoothie",
+          section: "smoothies",
+        },
+        {
+          name: "Citronnade",
+          price: "4.0",
+          cat: "Juice",
+          section: "smoothies",
+        },
+        {
+          name: "Fraise Juice",
+          price: "6.0",
+          cat: "Juice",
+          section: "smoothies",
+        },
+        {
+          name: "Banane Juice",
+          price: "6.0",
+          cat: "Juice",
+          section: "smoothies",
+        },
+        {
+          name: "Orange Juice",
+          price: "4.0",
+          cat: "Juice",
+          section: "smoothies",
+        },
+        { name: "Tea Baklawa", price: "6", cat: "Tea", section: "smoothies" },
+        {
+          name: "Tea Infusion",
+          price: "4.0",
+          cat: "Tea",
+          section: "smoothies",
+        },
+        { name: "Ice Tea", price: "6", cat: "Tea", section: "smoothies" },
+        { name: "Soda", price: "3.5", cat: "Soft Drink", section: "smoothies" },
+        // Fraps
+        {
+          name: "Nutella Frappuccino",
+          price: "4.5",
+          cat: "Frappuccino",
+          section: "fraps",
+        },
+        {
+          name: "Café Frappuccino",
+          price: "4.5",
+          cat: "Frappuccino",
+          section: "fraps",
+        },
+        {
+          name: "Caramel Crunch Frappuccino",
+          price: "4.5",
+          cat: "Frappuccino",
+          section: "fraps",
+        },
+        {
+          name: "Vanille Crunch Frappuccino",
+          price: "4.5",
+          cat: "Frappuccino",
+          section: "fraps",
+        },
+        {
+          name: "Strawberry Frappuccino",
+          price: "4.0",
+          cat: "Frappuccino",
+          section: "fraps",
+        },
+        {
+          name: "Praliné Pistache Frappuccino",
+          price: "4.5",
+          cat: "Frappuccino",
+          section: "fraps",
+        },
+        {
+          name: "Praliné Noisette Frappuccino",
+          price: "4.5",
+          cat: "Frappuccino",
+          section: "fraps",
+        },
+        {
+          name: "Pistachio Framboise Milkshake",
+          price: "9.5",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Chocolat Blanc Milkshake",
+          price: "9.0",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Chocolat Noir Caramel Milkshake",
+          price: "9.0",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Lotus Chocolat Lemon Milkshake",
+          price: "9.0",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Chocolate Nutella Milkshake",
+          price: "9.0",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Snickers Caramel Milkshake",
+          price: "9.5",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Oero Cerise Milkshake",
+          price: "9.5",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Tiramisu Caramel Milkshake",
+          price: "9.5",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        {
+          name: "Kinder Noisette Milkshake",
+          price: "9.5",
+          cat: "Milkshake",
+          section: "fraps",
+        },
+        // Ice Cream
+        {
+          name: "1 Scoop Ice Cream",
+          price: "5",
+          cat: "Ice Cream",
+          section: "icecream",
+        },
+        {
+          name: "2 Scoops Ice Cream",
+          price: "8",
+          cat: "Ice Cream",
+          section: "icecream",
+        },
+        {
+          name: "3 Scoops Ice Cream",
+          price: "10",
+          cat: "Ice Cream",
+          section: "icecream",
+        },
+        // Croissants
+        {
+          name: "Croissant Dubai",
+          price: "8",
+          cat: "Sweet Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Vanille Chocolat",
+          price: "9.0",
+          cat: "Sweet Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Vanille Framboise",
+          price: "9.0",
+          cat: "Sweet Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Chocolat Banane",
+          price: "7.0",
+          cat: "Sweet Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Pistache Chocolat",
+          price: "7.5",
+          cat: "Sweet Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Noisette Chocolat",
+          price: "10",
+          cat: "Sweet Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Neptune",
+          price: "8.0",
+          cat: "Savory Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Pepperoni",
+          price: "8.0",
+          cat: "Savory Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Poulet Pané",
+          price: "9.0",
+          cat: "Savory Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Fromage",
+          price: "8.0",
+          cat: "Savory Croissant",
+          section: "croissants",
+        },
+        {
+          name: "Croissant Viande Hachée",
+          price: "9.0",
+          cat: "Savory Croissant",
+          section: "croissants",
+        },
+      ];
+
+      const SECTION_LABELS = {
+        hot: "Hot Drinks",
+        cold: "Cold & Mojitos",
+        desserts: "Desserts",
+        smoothies: "Smoothie & Juice",
+        fraps: "Fraps & Milkshakes",
+        icecream: "Ice Cream",
+        croissants: "Croissants",
+      };
+
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+      const searchPlaceholder = document.getElementById("search-placeholder");
+
+      const ACCENT = {
+        hot: "acc-gold",
+        cold: "acc-sky",
+        desserts: "acc-coral",
+        smoothies: "acc-teal",
+        fraps: "acc-blush",
+        icecream: "acc-gold",
+        croissants: "acc-sienna",
+      };
+
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) {
+          searchResults.classList.remove("active");
+          searchResults.innerHTML = "";
+          searchPlaceholder.style.display = "block";
+          return;
+        }
+        searchPlaceholder.style.display = "none";
+        const matches = ALL_ITEMS.filter(
+          (i) =>
+            i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q)
+        );
+        if (!matches.length) {
+          searchResults.innerHTML = `<p style="color:rgba(253,246,236,.4);font-size:.9rem;">No results for "<em>${q}</em>".</p>`;
+          searchResults.classList.add("active");
+          return;
+        }
+        const html = `
+    <p style="font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;">${
+      matches.length
+    } result${matches.length !== 1 ? "s" : ""} found</p>
+    <div class="items-grid acc-gold" style="max-width:560px;">
+      ${matches
+        .map(
+          (i) => `
+        <div class="item ${ACCENT[i.section]}">
+          <div>
+            <div class="item-name">${highlight(i.name, q)}</div>
+            <div class="item-note">${SECTION_LABELS[i.section]} · ${i.cat}</div>
+          </div>
+          <div class="price-badge">${i.price}</div>
+        </div>
+      `
+        )
+        .join("")}
+    </div>`;
+        searchResults.innerHTML = html;
+        searchResults.classList.add("active");
+      });
+
+      function highlight(text, q) {
+        const re = new RegExp(
+          `(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`,
+          "gi"
+        );
+        return text.replace(
+          re,
+          '<mark style="background:rgba(212,168,67,.35);color:var(--cream);border-radius:2px;padding:0 2px;">$1</mark>'
+        );
+      }
+    </script>
+  
+
+</body></html>
